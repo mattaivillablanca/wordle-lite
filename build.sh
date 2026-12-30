@@ -20,9 +20,13 @@ SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$TC/sdk}}"
 [ -x "$JAVA_HOME/bin/javac" ] || { echo "no JDK at $JAVA_HOME — run toolchain/setup.sh" >&2; exit 1; }
 [ -d "$SDK" ]                  || { echo "no Android SDK at $SDK — run toolchain/setup.sh" >&2; exit 1; }
 
-BT="$(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V | tail -1 || true)"
-AJAR="$(ls "$SDK"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)"
+# Pin to the versions this project targets so local and CI builds are identical.
+# Fall back to the newest installed only if the pinned one is missing.
+BT="$SDK/build-tools/35.0.0"
+[ -x "$BT/aapt2" ] || BT="$(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V | tail -1 || true)"
 BT="${BT%/}"
+AJAR="$SDK/platforms/android-35/android.jar"
+[ -f "$AJAR" ] || AJAR="$(ls "$SDK"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1 || true)"
 [ -n "$BT" ] && [ -n "$AJAR" ] || { echo "missing build-tools or platform in $SDK" >&2; exit 1; }
 
 export PATH="$JAVA_HOME/bin:$PATH"
