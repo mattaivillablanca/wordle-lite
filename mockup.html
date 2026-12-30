@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordle Lite — layout mockup v1.4</title>
+<style>
+  /* 1px = 1dp. Pixel 11 Pro ≈ 440dp x 965dp. Every value matches MainActivity.java.
+     Status bar (24dp) and nav bar (48dp) are drawn in so the inset clearance is visible. */
+  * { box-sizing: border-box; }
+  body { margin:0; padding:18px 4px 8px; background:#EDEEF0;
+         font-family: system-ui, -apple-system, Roboto, sans-serif; }
+  .row { display:flex; gap:26px; justify-content:flex-start; flex-wrap:wrap; }
+  .cap { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+         color:#6b6f74; margin:0 0 8px 4px; }
+
+  .phone { width:440px; height:965px; background:#fff; border-radius:28px;
+           box-shadow:0 6px 26px rgba(0,0,0,.16); overflow:hidden;
+           display:flex; flex-direction:column; }
+  .statusbar { height:24px; flex:0 0 24px; display:flex; align-items:center;
+               justify-content:space-between; padding:0 18px;
+               font-size:12px; font-weight:700; color:#17181C; }
+  .navbar { height:48px; flex:0 0 48px; display:flex; align-items:center;
+            justify-content:space-around; padding:0 60px; color:#3A3A3C; font-size:15px; }
+
+  .app { flex:1; display:flex; flex-direction:column; padding:20px 16px 18px; }
+
+  /* header — no divider */
+  .hrow { display:flex; align-items:center; }
+  .hleft { flex:1; }
+  .title { font-size:24px; font-weight:800; color:#17181C; }
+  .sub { font-size:13px; color:#5F646D; margin-top:3px; }
+  .chip { border-radius:20px; font-weight:700; display:inline-flex; align-items:center; }
+  .chip.streak { background:#FBF0DC; color:#9A6B1F; font-size:13px; padding:6px 12px; }
+  .icon { width:48px; height:48px; display:flex; align-items:center; justify-content:center; }
+
+  /* board — no card; 6dp gaps on BOTH axes */
+  .middle { flex:1; display:flex; align-items:center; justify-content:center; }
+  .gridrow { display:flex; }
+  .cell { width:66px; height:66px; margin:3px; border-radius:6px;
+          display:flex; align-items:center; justify-content:center;
+          font-size:32px; font-weight:800; color:#17181C;
+          background:#fff; border:2px solid #D5D8DE; }
+  .cell.typed { border-color:#4A4E57; }
+  .cell.g { background:#3A8548; border-color:#3A8548; color:#fff; }
+  .cell.y { background:#A98410; border-color:#A98410; color:#fff; }
+  .cell.d { background:#656B75; border-color:#656B75; color:#fff; }
+
+  /* fixed 36dp slot: transient errors only, so nothing ever jumps */
+  .slot { height:36px; display:flex; align-items:center; justify-content:center;
+          font-size:13px; font-weight:700; color:#5F646D; }
+
+  /* keyboard */
+  .kb { display:flex; flex-direction:column; padding:0 6px; }
+  .kbrow { display:flex; }
+  .kbrow + .kbrow { margin-top:8px; }
+  .key { flex:1; height:54px; margin:0 2px; border-radius:8px; background:#DEE1E6;
+         color:#17181C; font-size:18px; font-weight:800;
+         display:flex; align-items:center; justify-content:center; }
+  .key.wide { flex:1.6; }
+  .key.enter { background:#17181C; color:#fff; }
+  .key.ruled { background:#F0F1F3; color:#6E737C; }
+  .key.g { background:#3A8548; color:#fff; }
+  .key.y { background:#A98410; color:#fff; }
+
+  /* result panel — exactly the keyboard's height (178dp) */
+  .panel { height:178px; display:flex; flex-direction:column; align-items:center;
+           justify-content:center; padding:0 6px; }
+  .ptitle { font-size:22px; font-weight:800; color:#17181C; }
+  .psub { font-size:13px; color:#5F646D; margin-top:4px; }
+  .copy { width:100%; height:52px; margin-top:16px; border-radius:10px;
+          background:#17181C; color:#fff; font-size:15px; font-weight:800;
+          display:flex; align-items:center; justify-content:center; }
+</style>
+</head>
+<body>
+<div class="row">
+
+  <!-- ================= mid-game ================= -->
+  <div class="col">
+    <div class="cap">Mid-game · no buttons · ruled-out keys ghosted</div>
+    <div class="phone">
+      <div class="statusbar"><span>4:20</span><span>▮▮▮ 29%</span></div>
+      <div class="app">
+        <div class="hrow">
+          <div class="hleft">
+            <div class="title">Wordle</div>
+            <div class="sub">No. 2,019 · 29 December</div>
+          </div>
+          <div class="chip streak">🔥 12</div>
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <path fill="#5F646D" d="M4,19h3.2v-7.5H4V19zM10.4,19h3.2V5h-3.2V19zM16.8,19H20v-5H16.8V19z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="middle">
+          <div>
+            <div class="gridrow">
+              <div class="cell d">C</div><div class="cell d">R</div><div class="cell d">A</div>
+              <div class="cell d">N</div><div class="cell d">E</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell y">M</div><div class="cell d">O</div><div class="cell y">I</div>
+              <div class="cell d">S</div><div class="cell d">T</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell typed">P</div><div class="cell typed">I</div><div class="cell typed">L</div>
+              <div class="cell typed">O</div><div class="cell typed">T</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+            <div class="gridrow">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+            <div class="gridrow">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot"></div>
+
+        <div class="kb">
+          <div class="kbrow">
+            <div class="key">Q</div><div class="key">W</div><div class="key ruled">E</div>
+            <div class="key ruled">R</div><div class="key ruled">T</div><div class="key">Y</div>
+            <div class="key">U</div><div class="key y">I</div><div class="key ruled">O</div>
+            <div class="key">P</div>
+          </div>
+          <div class="kbrow">
+            <div class="key ruled">A</div><div class="key ruled">S</div><div class="key">D</div>
+            <div class="key">F</div><div class="key">G</div><div class="key">H</div>
+            <div class="key">J</div><div class="key">K</div><div class="key">L</div>
+          </div>
+          <div class="kbrow">
+            <div class="key wide enter">↵</div>
+            <div class="key">Z</div><div class="key">X</div><div class="key ruled">C</div>
+            <div class="key">V</div><div class="key">B</div><div class="key ruled">N</div>
+            <div class="key y">M</div>
+            <div class="key wide">⌫</div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar"><span>◁</span><span>○</span><span>□</span></div>
+    </div>
+  </div>
+
+  <!-- ================= solved ================= -->
+  <div class="col">
+    <div class="cap">Solved · keyboard swapped for the result panel</div>
+    <div class="phone">
+      <div class="statusbar"><span>4:20</span><span>▮▮▮ 29%</span></div>
+      <div class="app">
+        <div class="hrow">
+          <div class="hleft">
+            <div class="title">Wordle</div>
+            <div class="sub">No. 2,019 · 29 December</div>
+          </div>
+          <div class="chip streak">🔥 13</div>
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <path fill="#5F646D" d="M4,19h3.2v-7.5H4V19zM10.4,19h3.2V5h-3.2V19zM16.8,19H20v-5H16.8V19z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="middle">
+          <div>
+            <div class="gridrow">
+              <div class="cell d">C</div><div class="cell d">R</div><div class="cell d">A</div>
+              <div class="cell d">N</div><div class="cell d">E</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell y">M</div><div class="cell d">O</div><div class="cell y">I</div>
+              <div class="cell d">S</div><div class="cell d">T</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell y">P</div><div class="cell y">I</div><div class="cell y">L</div>
+              <div class="cell d">O</div><div class="cell d">T</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell g">I</div><div class="cell g">M</div><div class="cell g">P</div>
+              <div class="cell g">L</div><div class="cell g">Y</div>
+            </div>
+            <div class="gridrow">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+            <div class="gridrow">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot"></div>
+
+        <div class="panel">
+          <div class="ptitle">Solved in 4</div>
+          <div class="psub">Next puzzle in 7h 12m</div>
+          <div class="copy">Copy result</div>
+        </div>
+      </div>
+      <div class="navbar"><span>◁</span><span>○</span><span>□</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

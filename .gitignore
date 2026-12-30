@@ -1,0 +1,16 @@
+# build output
+build/
+dist/
+
+# local Android toolchain — ~800MB, recreated by toolchain/setup.sh
+toolchain/
+
+# signing material: NEVER commit. Losing/leaking this lets anyone sign updates.
+keystore.jks
+*.jks
+*.keystore
+*.idsig
+
+# editor / OS noise
+*.swp
+.DS_Store
